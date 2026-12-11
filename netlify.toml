@@ -1,13 +1,19 @@
-# Netlify configuration for React + Vite app
+# Netlify configuration for the React + Vite frontend.
+# The repository also contains an Express backend (backend/) that is not deployed
+# by Netlify; the frontend reaches it through VITE_BASE_URL.
 [build]
-  # Build command
-  command = "npm run build"
-  
-  # Directory to publish (Vite outputs to 'dist')
+  # The deployable app lives in frontend/ (package.json, package-lock.json, .nvmrc)
+  base = "frontend"
+
+  # Install dependencies from package-lock.json (including devDependencies such
+  # as vite, which the build needs), then build. Installing here keeps the build
+  # working even when it runs without Netlify's automatic dependency install.
+  command = "npm ci --include=dev && npm run build"
+
+  # Vite writes the site to frontend/dist (relative to the base directory)
   publish = "dist"
-  
-  # Base directory (where package.json is)
-  base = "."
+
+  # Node version comes from frontend/.nvmrc (20); Vite 8 needs ^20.19.0 || >=22.12.0
 
 # Environment variables (configure in Netlify UI)
 # Required: VITE_BASE_URL=your-backend-url
@@ -28,7 +34,7 @@
     X-Content-Type-Options = "nosniff"
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    
+
     # Cache control for HTML (don't cache)
     Cache-Control = "public, max-age=0, must-revalidate"
 

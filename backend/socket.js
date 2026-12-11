@@ -5,10 +5,27 @@ const captainModel = require('./models/captain.model');
 let io;
 
 function initializeSocket(server) {
+    // Environment-based CORS origins
+    const allowedOrigins = process.env.CORS_ORIGINS 
+        ? process.env.CORS_ORIGINS.split(',').map(o => o.trim())
+        : ['http://localhost:5173', 'http://localhost:3000'];
+
+    console.log('Socket.IO CORS allowed origins:', allowedOrigins);
+
     io = socketIo(server, {
         cors: {
-            origin: '*',
-            methods: ['GET', 'POST']
+            origin: function (origin, callback) {
+                // Allow requests with no origin (mobile apps, Postman, etc.)
+                if (!origin) return callback(null, true);
+                
+                if (allowedOrigins.includes(origin)) {
+                    callback(null, true);
+                } else {
+                    callback(new Error('Not allowed by CORS'));
+                }
+            },
+            methods: ['GET', 'POST'],
+            credentials: true
         }
     });
 
@@ -47,6 +64,8 @@ function initializeSocket(server) {
             console.log(`Client disconnected: ${socket.id}`);
         });
     });
+
+    return io;
 }
 
 function sendMessageToSocketId(socketId, { event, data }) {

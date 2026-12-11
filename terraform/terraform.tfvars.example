@@ -1,0 +1,73 @@
+# Example Terraform Variables File
+# Copy this file to terraform.tfvars and fill in your values
+# NEVER commit terraform.tfvars to Git
+
+#############################################################################
+# AWS Configuration
+#############################################################################
+
+aws_region  = "ap-south-1"
+environment = "prod"
+
+#############################################################################
+# Application Secrets (DO NOT COMMIT)
+#############################################################################
+
+# MongoDB Atlas connection string
+mongodb_connection_string = "mongodb+srv://uber_clone_user:YOUR_PASSWORD@cluster0.l1757ht.mongodb.net/uber_clone?retryWrites=true&w=majority"
+
+# JWT secret (generate a secure random string)
+jwt_secret = "your-jwt-secret-here-min-32-characters-long"
+
+# Google Maps API key
+google_maps_api_key = "your-google-maps-api-key"
+
+# Anthropic API key
+anthropic_api_key = "your-anthropic-api-key"
+
+# CORS origins (will be updated after CloudFront deployment)
+cors_origins = "http://localhost:5173"
+
+#############################################################################
+# Infrastructure Configuration
+#############################################################################
+
+# VPC CIDR
+vpc_cidr = "10.0.0.0/16"
+
+# Availability zones (Mumbai region)
+availability_zones = ["ap-south-1a", "ap-south-1b"]
+
+# Public subnet CIDRs
+public_subnet_cidrs = ["10.0.1.0/24", "10.0.2.0/24"]
+
+#############################################################################
+# ECS Configuration (Cost Optimized)
+#############################################################################
+
+# Minimum Fargate configuration for cost optimization
+ecs_task_cpu    = 256  # 0.25 vCPU
+ecs_task_memory = 512  # 512 MB
+
+# Single task to minimize costs
+ecs_desired_count = 1
+
+# Backend container port
+backend_container_port = 4000
+
+#############################################################################
+# S3 & CloudFront
+#############################################################################
+
+# S3 bucket name (must be globally unique)
+frontend_bucket_name = "uber-clone-frontend-prod-unique-name"
+
+# CloudFront price class (excludes expensive regions)
+cloudfront_price_class = "PriceClass_200"
+
+#############################################################################
+# Monitoring
+#############################################################################
+
+# Short log retention for cost optimization
+log_retention_days = 7

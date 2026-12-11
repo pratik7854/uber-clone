@@ -6,3 +6,22 @@ dist/
 build/
 coverage/
 .DS_Store
+
+# Terraform
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/tfplan
+terraform/.terraform.tfstate.lock.info
+terraform/terraform.tfvars
+
+# Deployment scripts temp files
+scripts/.ecs-task-ip.txt
+scripts/.tunnel-url.txt
+
+# AWS credentials
+.aws/
+
+# PowerShell test files
+test-docker.ps1
